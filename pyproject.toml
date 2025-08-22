@@ -1,0 +1,11 @@
+[project]
+name = "eco-route-gurugram"
+version = "1.0.0"
+description = "A simple, low-pollution routing application for Gurugram."
+dependencies = [
+    "flask",
+]
+
+[build-system]
+requires = ["flit_core<4"]
+build-backend = "flit_core.buildapi"

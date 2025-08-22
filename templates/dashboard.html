@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }} - GreenTrails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-text">
+                <h1>Your Eco-Dashboard</h1>
+                <p>Hello, <strong>{{ current_user.username }}</strong>! Here's a summary of your positive impact.</p>
+            </div>
+            <a href="{{ url_for('map_view') }}" class="btn btn-outline">← Back to Map</a>
+        </header>
+        
+        <div class="dashboard-grid">
+            <div class="main-stats">
+                <div class="stat-card large">
+                    <h2>Total CO₂ Footprint</h2>
+                    <p class="stat-value" data-value="{{ total_co2_emissions }}">{{ "%.2f"|format(total_co2_emissions) }} <span class="unit">kg</span></p>
+                </div>
+                <div class="stat-card">
+                    <h2>Total Distance</h2>
+                    <p class="stat-value" data-value="{{ total_distance }}">{{ "%.1f"|format(total_distance) }} <span class="unit">km</span></p>
+                </div>
+                <div class="stat-card">
+                    <h2>Average Greenness</h2>
+                    <p class="stat-value" data-value="{{ avg_greenness }}">{{ "%.1f"|format(avg_greenness) }}<span class="unit">%</span></p>
+                </div>
+            </div>
+
+            <div class="achievements-panel">
+                <h2>Achievements</h2>
+                <div class="badges-grid">
+                    {% for badge in badges %}
+                    <div class="badge {% if not badge.unlocked %}locked{% endif %}" 
+                         data-name="{{ badge.name }}" 
+                         data-icon="{{ badge.icon }}" 
+                         data-description="{{ badge.description }}"
+                         data-unlocked="{{ badge.unlocked|string|lower }}">
+                        <span class="badge-icon">{{ badge.icon }}</span>
+                        <span class="badge-name">{{ badge.name }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Distance (km)</th>
+                        <th>Avg AQI</th>
+                        <th>Greenness</th>
+                        <th>CO₂ Impact (g)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in stats[:5] %}
+                    <tr>
+                        <td>{{ "%.1f"|format(stat.distance_m / 1000) }}</td>
+                        <td>{{ "%.1f"|format(stat.pollution_score) }}</td>
+                        <td>{{ "%.1f"|format(stat.greenness_percent) }}%</td>
+                        <td>{{ "%.1f"|format(stat.co2_emissions_grams) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No routes taken yet. Go find a Green Trail!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="leaderboard-link">
+            <a href="{{ url_for('leaderboard') }}" class="btn">View Community Leaderboard</a>
+        </div>
+    </div>
+
+    <div id="badge-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-btn">&times;</button>
+            <div id="modal-badge-icon" class="badge-icon"></div>
+            <h2 id="modal-badge-name"></h2>
+            <p id="modal-badge-description"></p>
+            <strong id="modal-badge-status"></strong>
+        </div>
+    </div>
+
+    <script>
+        // Simple number counting animation
+        document.querySelectorAll('.stat-value').forEach(el => {
+            const finalValue = parseFloat(el.dataset.value);
+            if (isNaN(finalValue)) return;
+
+            let currentValue = 0;
+            const duration = 1500;
+            const stepTime = 20;
+            const steps = duration / stepTime;
+            const increment = finalValue / steps;
+            const decimals = (el.textContent.includes('.')) ? (el.textContent.split('.')[1].length || 0) : 0;
+
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= finalValue) {
+                    currentValue = finalValue;
+                    clearInterval(timer);
+                }
+                el.innerHTML = `${currentValue.toFixed(decimals)} <span class="unit">${el.querySelector('.unit').textContent}</span>`;
+            }, stepTime);
+        });
+
+        // Badge modal logic
+        const modal = document.getElementById('badge-modal');
+        const modalIcon = document.getElementById('modal-badge-icon');
+        const modalName = document.getElementById('modal-badge-name');
+        const modalDescription = document.getElementById('modal-badge-description');
+        const modalStatus = document.getElementById('modal-badge-status');
+
+        document.querySelectorAll('.badge').forEach(badge => {
+            badge.addEventListener('click', () => {
+                modalIcon.textContent = badge.dataset.icon;
+                modalName.textContent = badge.dataset.name;
+                modalDescription.textContent = badge.dataset.description;
+                
+                if (badge.dataset.unlocked === 'true') {
+                    modalStatus.textContent = "Status: Unlocked!";
+                    modalStatus.style.color = "var(--accent-green)";
+                } else {
+                    modalStatus.textContent = "Status: Locked";
+                    modalStatus.style.color = "var(--danger)";
+                }
+                
+                modal.classList.add('visible');
+            });
+        });
+
+        modal.querySelector('.modal-close-btn').addEventListener('click', () => {
+            modal.classList.remove('visible');
+        });
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>

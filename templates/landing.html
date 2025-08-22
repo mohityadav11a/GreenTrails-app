@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to GreenTrails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="landing-background">
+        <svg viewBox="0 0 1440 800" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-200 400 Q-100 450 0 400 T200 400 T400 400 T600 400 T800 400 T1000 400 T1200 400 T1400 400 T1600 400" stroke-width="80" class="trail trail1"></path>
+            <path d="M-200 500 Q-100 420 0 500 T200 500 T400 500 T600 500 T800 500 T1000 500 T1200 500 T1400 500 T1600 500" stroke-width="80" class="trail trail2"></path>
+            <path d="M-200 600 Q-100 680 0 600 T200 600 T400 600 T600 600 T800 600 T1000 600 T1200 600 T1400 600 T1600 600" stroke-width="80" class="trail trail3"></path>
+        </svg>
+    </div>
+
+    <div class="landing-page-wrapper">
+        <header class="landing-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                    <path d="M12 18a6 6 0 0 0 6-6c0-4-6-10-6-10s-6 6-6 10a6 6 0 0 0 6 6z"/>
+                </svg>
+                <span>GreenTrails</span>
+            </div>
+            <nav class="landing-nav">
+                <a href="#instructions">Instructions</a>
+                <a href="#help">Help</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">Sign In</a>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+            </nav>
+        </header>
+
+        <main class="hero-section">
+            <div class="center-panel">
+                <h1 class="animate-pop-in">Find Your Healthier Path.</h1>
+                <p class="animate-pop-in" style="animation-delay: 0.2s;">Navigate by air quality. GreenTrails helps you find routes with the cleanest air, reducing your pollution exposure on every trip.</p>
+                <div class="landing-actions animate-pop-in" style="animation-delay: 0.4s;">
+                    <a href="{{ url_for('map_view') }}" class="btn btn-primary btn-large">Launch Map</a>
+                </div>
+            </div>
+        </main>
+        
+        <section id="instructions" class="info-section">
+            <h2>How It Works</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h3>1. Set Your Points</h3>
+                    <p>Use the search bars to find your start and end locations, or simply click directly on the map to place your markers.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🚴‍♂️</div>
+                    <h3>2. Choose Your Mode</h3>
+                    <p>Select your travel mode—Driving, Cycling, or Walking. GreenTrails finds paths suitable for each, prioritizing bike lanes or sidewalks when available.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🍃</div>
+                    <h3>3. Pick Your Green Trail</h3>
+                    <p>We analyze air quality and proximity to parks to generate a "Green Score" for each route. Choose the one that best fits your priorities for the day!</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🏆</div>
+                    <h3>4. Track Your Impact</h3>
+                    <p>When you're logged in, your chosen routes are saved to your dashboard. Track your CO₂ footprint, earn badges, and climb the leaderboard!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="help" class="info-section">
+            <h2>Help & FAQ</h2>
+            <div class="faq-grid">
+                <div class="info-card">
+                    <h3>What is a "Green Score"?</h3>
+                    <p>It's our unique A+ to F grade that simplifies complex data. It's calculated using 70% air quality data and 30% "greenness" (how close the route is to parks).</p>
+                </div>
+                <div class="info-card">
+                    <h3>What does "CO₂ Footprint" mean?</h3>
+                    <p>It's the estimated carbon emissions for your chosen route. Walking or cycling results in 0g. For driving, a longer "Cleanest" route may have a higher footprint than the "Shortest" one.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Where does the data come from?</h3>
+                    <p>We use a combination of reliable, real-time APIs: OpenRouteService for routing, AQICN for air quality stations, and OpenStreetMap for park and eco-zone data.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Why should I create an account?</h3>
+                    <p>Creating an account allows you to save your journey stats, track your positive environmental impact over time, earn achievement badges, and compete on the community leaderboard.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
